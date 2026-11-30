@@ -1,5 +1,66 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><title>꾸잉비서</title>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꾸잉비서 (GGuing Assistant)</title>
+<meta name="description" content="꾸잉비서는 운영자 한 사람이 자기 서버에서만 쓰는 개인용 일정·메모 비서 웹앱입니다.">
+<style>
+  :root { color-scheme: light dark; --fg:#1f2421; --muted:#5b625e; --line:#d9ddd9; --accent:#315b46; --bg:#ffffff; --card:#f5f7f5; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6e9e7; --muted:#a6ada9; --line:#3a403c; --accent:#8cc2a6; --bg:#151816; --card:#1e2220; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { margin:0 0 4px; font-size:2rem; }
+  .sub { margin:0 0 24px; color:var(--muted); }
+  h2 { margin:36px 0 10px; font-size:1.2rem; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  ul { padding-left:1.25em; }
+  li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  code { font-size:.85em; word-break:break-all; }
+  .note { background:var(--card); border-radius:10px; padding:14px 16px; }
+  a { color:var(--accent); }
+  footer { margin-top:48px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
 <h1>꾸잉비서</h1>
-<p>운영자 본인이 자기 서버에서만 쓰는 일정·메모 도우미입니다. 일반에 공개된 서비스가 아닙니다.</p>
-<p><a href="privacy.html">개인정보처리방침</a></p>
+<p class="sub">GGuing Assistant · 개인용 일정·메모 비서 웹앱</p>
+
+<p class="note">꾸잉비서는 운영자 한 사람이 자기 서버에서만 쓰는 개인용 앱입니다. 운영자의 사설 네트워크(Tailscale) 안에서만 열리며, 일반에 공개하거나 회원을 받는 서비스가 아닙니다.</p>
+
+<h2>무엇을 하나요</h2>
+<ul>
+  <li><b>캘린더</b> — 월·주·일 보기에서 일정을 추가·수정·이동합니다. 개인 일정과 참고용 업무 일정을 나눠 표시합니다.</li>
+  <li><b>Google 캘린더 연결</b> — 운영자의 Google 캘린더 하나를 골라 앱 캘린더에 함께 보여 줍니다. 운영자가 '일정 쓰기 허용'을 켠 경우에만, 앱에서 만들거나 고친 일정을 그 Google 캘린더에도 저장합니다.</li>
+  <li><b>메모</b> — 주제·프로젝트별 카드형 메모를 씁니다.</li>
+  <li><b>꾸잉비서(AI)</b> — 운영자가 고른 메모·일정을 바탕으로 질문에 답하고 일정 변경을 제안합니다. 제안은 운영자가 확인해야 적용됩니다.</li>
+  <li><b>표 편집</b> — 엑셀(.xlsx) 파일을 보고 고칩니다.</li>
+</ul>
+
+<h2>Google 사용자 데이터를 쓰는 이유</h2>
+<p>Google 캘린더 연결은 운영자가 직접 연결 버튼을 누를 때만 시작되며, 아래 권한만 요청합니다.</p>
+<table>
+  <tr><th>권한(scope)</th><th>쓰는 곳</th></tr>
+  <tr><td><code>calendar.calendarlist.readonly</code></td><td>연결할 캘린더를 고르기 위해 캘린더 목록(이름·색)을 읽습니다.</td></tr>
+  <tr><td><code>calendar.events.readonly</code></td><td>고른 캘린더의 일정을 앱 캘린더에 표시합니다. (기본)</td></tr>
+  <tr><td><code>calendar.events</code></td><td>'일정 쓰기 허용'을 켰을 때만 요청합니다. 앱에서 만들거나 고친 일정을 고른 캘린더에 저장합니다.</td></tr>
+</table>
+<ul>
+  <li>Google 접근 토큰은 브라우저 메모리에만 두며 서버에 저장하지 않습니다. 브라우저가 Google Calendar API를 직접 부르고, 앱 서버는 이를 중계하지 않습니다.</li>
+  <li>앱에 저장하는 일정 사본은 브라우저에서 암호화한 뒤 운영자 서버에 보관합니다.</li>
+  <li>Google 데이터는 판매·광고·제3자 공유에 쓰지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</li>
+</ul>
+
+<h2>English summary</h2>
+<p><b>GGuing Assistant (꾸잉비서)</b> is a personal calendar and notes assistant web app. It is used only by its single operator, runs on the operator's own server, and is reachable only inside the operator's private network (Tailscale). It is not a public service and does not accept sign-ups.</p>
+<p>When the operator connects a Google account, the app reads the operator's calendar list and the events of one chosen calendar to show them in the app calendar. Only if the operator turns on "allow writing events", it also saves events the operator creates or edits in the app to that calendar. The access token stays in browser memory and is not stored on the server. Google user data is never sold, used for advertising, or shared with third parties. See the <a href="privacy.html">Privacy Policy</a>.</p>
+
+<footer>
+  <p><a href="privacy.html">개인정보처리방침 (Privacy Policy)</a> · 운영자: <a href="https://github.com/Malrang-GGuing">Malrang-GGuing</a></p>
+</footer>
+</main>
+</body>
 </html>
